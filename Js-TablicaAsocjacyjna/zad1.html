@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //(zad1)zadeklaruj tablice iu wypełnjij kluczamisą nazwy przdmiotów +(cena jednoskowa) w sklepie meblowym a wartosciami będą ceny  (np. klucz to krzesło ,szawka birko) ma byc 5 elemtów
+        let SklepMeblowy = new Array;
+
+         SklepMeblowy['Krzesło']=150;
+          SklepMeblowy['biurko']=450;
+           SklepMeblowy['kanapa']=1500;
+            SklepMeblowy['stół']=750;
+            SklepMeblowy['dywany']=100
+
+            // for(i in SklepMeblowy)
+            // {
+            //     document.write(i+" "+"Cena jednostkowa: "+ SklepMeblowy[i]+"zł"+" <br>");
+
+
+            // }
+
+                //(zad 2)tworzymy 2 tablcie  ktora bedize skałdała sie z 5 elemtów , bedzie to zwykłąd tablica  i wpełnic liczbami losowymi całkowitymi od 1 do 10
+                //douem
+            let los =new Array;
+
+            for(let i=0;i<5;i++)
+            {
+               los[i]=Math.round(los[i]=Math.random()* 9 + 1)
+                //  document.write(los[i])
+
+
+            }
+            
+
+
+            //(do zad1)do tego zestawnienia dopiujemy liczba sztuk i potem cena wszystkich cena*ilosc
+            let sumaCeny;
+            let temp=0;
+            
+             for(i in SklepMeblowy)
+            {
+                document.write("Ilosc sztuk: "+los[temp]+"Nazwa"+i+" "+"Cena jednostkowa: "+ SklepMeblowy[i]+"zł"+"= Cena wsszytkich(suma)"+((los[temp])*(SklepMeblowy[i]))+"zł" +"<br>");
+                temp++;
+
+            }
+
+    </script>
+</body>
+</html>

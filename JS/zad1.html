@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tab = new Array()
+        let w=0
+        let a = parseInt(prompt("podaj rozmiar tablicy"))
+        for(let i=0;i<a;i++){
+            tab[i]=Math.floor(Math.random()*200)+1
+            w+=tab[i]
+        }
+        let wypisz = () => document.write(tab.sort((x,y) => x-y)+"<br>") 
+        wypisz()
+        tab.push(555,666)
+        wypisz()
+        tab.pop()
+        wypisz()
+        document.write(tab.splice(2,4,777)+"<br>")
+        wypisz()
+        let is100 = 0
+        for(i in tab){
+            if(tab[i]==100){
+                is100+=1
+            }
+        }
+        if(is100){
+            document.write("jest "+is100+" 100<br>")
+        }else{
+            document.write("nie ma 100<br>")
+        }
+        let tabS=tab.join(" : ")
+        for(let i = 0;i<tabS.length;i++){
+            if(tabS[i]==":"){
+                document.write(tabS[i].fontcolor("green").sup())
+            }
+            else{
+                document.write(tabS[i])
+            }
+        }
+    </script>
+</body>
+</html>

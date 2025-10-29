@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //od uzytkjowniak pobierz 2 wartosci i sparwdz czy są one liczbami ,jezeli są to wyznacz ich róznice,natępnie modoł z roznicy(wartosc bezwzglądną),peirwiastek z modułu ,zaokrąglic go do 2 miejsc po przecinku wynik podniesc do potęgi 3 ;zaokrąglic go w doł; potrakotowac jaklo rozmiar tablicy kturą wypełniamy liczbami losowanymi całkowitymi od 1 do 200 włącznie;(pokazujemy tą tablice sortuemy malejąco),po posortowaniu pokazujemy.Na koniec tablicy dodajemy liczby 555 i 667, zliczamy ilosc wystąpien liczby 7,wypisujemy pierwsze wystąpienie wypiusje pierwsze wystąpienei liczby 25,wycinmay z tablicy elementy począwszy od indexu 3 do 7 włącznie ,pokazuemy wycięte elemtny i tablice bez wyciętych elemtów;zamieniamy tablice na stinga jako separator uzywamy zank "+" i formatujey go (tego stinga),i formatujemy go w naztępony sposób  :wsszytkie plusy kolorem czerwonym jako index dolny pierwszyt i ostatni zank mozliwie jak największą czcionką,wszytkie znaki będą cyfra 6 jako index gorny koloru zoltego;
+
+    function malejaco(a,b)
+    {
+        return a-b;
+
+    }
+
+    let a =prompt("Podaj pierwszą lcizbe :")
+        let b =prompt("Podaj pierwszą lcizbe :")
+
+        
+        if(isNaN(a)==true || isNaN(b)==true)
+            {
+                document.write("BŁĄD TO NIE LICZBA")
+
+
+
+            }else{
+
+            roznica = a-b;
+            document.write("Róznica wynosi :"+roznica+"<br>")
+            modul = Math.abs(roznica);
+            document.write("Wartosc bezwzglądna z roznicy to  : "+ modul+ " <br>");
+            pierwiastek=Math.sqrt(modul);
+            document.write("Pierwiastek z modulu  wynosi :"+pierwiastek+"<br>");
+           zaokrdwa =Math.round(pierwiastek*100)/100 
+                
+              document.write("zaokroglanie 2 meijsc: "+zaokrdwa+"<br>")
+
+
+            potega=zaokrdwa;
+             potega3=potega*potega*potega;
+                document.write("Zaokrąglona liczba do potęgi 3 : "+potega3+"<br>")
+                wdol=Math.round(potega3);
+                   document.write("Zaoktrąllanie potęgi w dół: "+wdol+"<br>")
+
+
+                    let tab=new Array(wdol);
+                document.write("Posotowane tablca liczbami lsoowymi:")
+
+                    for(let i=0;i<tab.length;i++)
+                    {
+                   
+                        tab[i]=(tab[i]=Math.random*199+1);
+                       
+
+                        document.write( tab.sort(malejaco))
+
+                    }
+                   
+
+
+
+
+
+            }
+
+
+
+
+    </script>
+</body>
+</html>

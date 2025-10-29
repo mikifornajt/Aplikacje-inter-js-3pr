@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        // rand 1-10 int
+
+        // let towary ={
+        //     "chleb" : 3,
+        //     "maslo" : 5,
+        //     "kielbasa" : 12,
+        //     "ziemniaki" : 6,
+        //     "ogorek" : 1
+        // }
+        
+
+        // let tablicaZLosowymi = []
+        // for(let i = 0; i< 5;i++){
+        //     tablicaZLosowymi[i]= Math.round((Math.random() * 9 + 1) * 100) / 100;
+        // }
+        // let j=0
+        // let koszt=0;
+        // for(let towar in towary){
+        //     document.write(towar +" ilosc sztuk: "+  tablicaZLosowymi[j]+" cena: "+ towary[towar] +" koszt: "+(towary[towar]*tablicaZLosowymi[j])+" zl<br>")
+        //     koszt+=towary[towar]*tablicaZLosowymi[j]
+        //     j++
+        // }
+        // document.write("w sklepie wydano: "+koszt+" zl")
+
+        //2 liczby a,b od uzytkownika dodajemy a i b , pierwiastek z sumy (suma na - pierwiastka nie ma) 
+        //pierwiastek zaokraglamy do 1 miejsca po przecinku otrzymany wynik do 3 potegi i zaokrąglic w dol to jest rozmiar tablicy ktora wypelniamy
+        //liczbami całkowitymi od 1 do 100 wyswietlamy sortujemy malejaco po tym wyswietlamy*
+        //dodac na koniec tablicy 888 i 999 usunac z tablicy indexy 2-5 pokazac te elementy*
+        //z tablicy zrobic string a jako separator uzyc srednika ten srednik ma być czerwony i jako indeks dolny*
+        //pierwszy i ostatni znak maksymalnym rozmiarem czcionki
+        //zliczyć ile w tym łańcuchy jest cyfr 5 zwrócić pozycje pierwszego wystapienia 7
+
+        function displayArray(array){
+            for(element in array){
+                document.write(array[element]+"<br>")
+            }
+        }
+
+        function tablice(){
+            let a;
+            do {
+                a = parseFloat(prompt("Podaj a:"));
+            } while (isNaN(a));
+            let b;
+            do {
+                b = parseFloat(prompt("Podaj a:"));
+            } while (isNaN(b));
+
+            let suma = a+b;
+            let pierwiastek
+            let potegaPierwiastka
+            let tablica=[]
+            let tablicaString
+            
+            document.write("suma "+suma+"<br>")
+
+            if(suma<0){
+                document.write("suma nie może być ujemna")
+                return;
+            }
+            else{
+                pierwiastek=Math.sqrt(suma).toFixed(1)
+                document.write("pierwiastek "+pierwiastek+"<br>")
+            }
+
+            potegaPierwiastka=Math.pow(pierwiastek,3)
+            document.write("potegaPierwiastka "+potegaPierwiastka+"<br>")
+
+            for(let i = 0;i<Math.floor(potegaPierwiastka);i++){
+                tablica[i]=Math.floor(Math.random()*100)+1
+            }
+            document.write("tablica<br>")
+            displayArray(tablica)
+            document.write("posortowana tablica<br>")
+            tablica = tablica.sort((x,y) => x-y)
+            displayArray(tablica)
+            tablica.push(888,999)
+            document.write("tablica z 888 i 999<br>")
+            displayArray(tablica)
+            tablica.splice(2,4)
+            document.write("tablica z bez indeksow 2-5<br>")
+            displayArray(tablica)
+            tablicaString = tablica.join(";")
+            document.write("tablica jako string<br>")
+            tablicaString[0]=tablicaString[0].fontsize(3)
+            tablicaString[tablicaString.length-1].fontsize(999)
+            for(let i=0;i<tablicaString.length;i++){
+                
+                if(tablicaString[i]==";"){
+                    document.write(tablicaString[i].fontcolor("red").sub())
+                }
+                else{
+                    document.write(tablicaString[i])
+                }
+            }
+        }
+
+        tablice()
+    </script>
+</body>
+</html>
